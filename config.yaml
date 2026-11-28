@@ -1,0 +1,63 @@
+num_workers: 8
+
+data:
+  data_dir: /path/to/processed_data
+  nuplan_raw_dataset_dir: /path/to/nuplan
+  nuplan_maps_dir: /path/to/nuplan/maps
+  nuplan_train_db_dir: /path/to/nuplan/data/cache/train
+  nuplan_val_db_dir: /path/to/nuplan/data/cache/val
+  nuplan_test_db_dir: /path/to/nuplan/data/cache/test
+  nuplan_scenario_filter_dir_abs_path: /path/to/nuplan-devkit/nuplan/planning/script/config/common/scenario_filter
+  past_steps: 20
+  future_steps: 80
+  max_lanes: 128
+  points_per_lane: 10
+  sample_rate: 0.1
+  map_radius: 80.0
+
+training:
+  train_cache: /path/to/outputs/cache/reactive_wm/train
+  val_cache: /path/to/outputs/cache/reactive_wm/val
+
+world_model:
+  wm_epochs: 30
+  wm_reaction_lag_steps: 3
+  wm_ttc_threshold: 3.0
+  wm_collision_distance: 2.0
+  wm_collision_distance_scale: 2.0
+  wm_ego_mse_loss_weight: 1.0
+  wm_risk_loss_weight: 0.4
+  wm_save_dir: /path/to/outputs/world_model
+
+diffusion:
+  predicted_npc_count: 4
+  num_timesteps: 200
+  ddim_steps: 50
+  batch_size: 16
+  learning_rate: 0.0001
+  standard_epochs: 40
+  stage2_epochs: 8
+  lambda_risk: 0.095
+  lambda_interaction: 0.025
+  model_save_dir: /path/to/outputs/diffusion_stage1
+  stage2_save_dir: /path/to/outputs/diffusion_stage2
+
+constraint_guided_sampling:
+  constraint_step_size: 0.03
+  constraint_grad_normalize: true
+  constraint_grad_clip: 2.0
+
+external:
+  nuplan_devkit_root: ${NUPLAN_DEVKIT_ROOT:-/path/to/nuplan-devkit}
+  unicarla_ads_root: ${UNICARLA_ADS_ROOT:-/path/to/unicarla_ads}
+
+ads:
+  port: ${DIFFSCENARIO_ADS_PORT:-8080}
+  interfuser:
+    image: diffscenario-interfuser:ego-route
+    carla_version: 0.9.15
+    blueprint: vehicle.lincoln.mkz_2017
+  autoware:
+    image: diffscenario-autoware:ndt-ready
+    map_root: /path/to/carla_map
+    deploy_timeout: 120.0

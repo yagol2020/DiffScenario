@@ -1,0 +1,11 @@
+torch
+numpy
+accelerate
+PyYAML
+scipy
+tqdm
+matplotlib
+carla
+opencv-python
+networkx
+shapely

@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+datasets/
+outputs/
+checkpoints/
+output_dir/
+results/
+*.log
